@@ -170,6 +170,10 @@
   details p { color: var(--sub); margin: 10px 0 0; font-size: 15px; }
   code { font-size: 13px; background: var(--soft); padding: 2px 6px; border-radius: 5px; word-break: break-all; }
 
+  /* 画面の写真 */
+  .shots { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 10px 28px rgba(40, 50, 70, .14); }
+
   footer { text-align: center; color: var(--faint); font-size: 13px; padding: 40px 24px 60px; }
   .hero .mark { display: block; width: 96px; height: auto; margin: 26px auto 0; opacity: .9; }
 
@@ -216,6 +220,10 @@
   <!-- できること -->
   <section>
     <h2>できること</h2>
+    <div class="shots">
+      <img src="day.jpg" alt="本文の画面。宮沢賢治「雪渡り」を、縦書き・ルビつきで" width="1100" height="720">
+      <img src="night.jpg" alt="夜の画面。文庫本のような「雪渡り」の表紙" width="1100" height="720">
+    </div>
     <div class="features">
       <div class="feature"><div class="mark">文</div><h3>青空文庫をさがして読める</h3><p>題名や作家の名前（ひらがなでも）で、約1万8千の作品から探して、そのまま開けます。</p></div>
       <div class="feature"><div class="mark">縦</div><h3>縦書き・ルビつき</h3><p>文庫本のように右から左へ。ルビ、傍点、見出し、字下げ、むずかしい漢字にも対応。</p></div>
