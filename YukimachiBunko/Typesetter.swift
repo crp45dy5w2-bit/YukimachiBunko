@@ -56,7 +56,7 @@ final class BookLayout: @unchecked Sendable {
             return
         }
         let r = pages[page]
-        let sub = text.attributedSubstring(from: NSRange(location: r.location, length: r.length))
+        let sub = Typesetter.colored(text.attributedSubstring(from: NSRange(location: r.location, length: r.length)), color)
         let fs = CTFramesetterCreateWithAttributedString(sub)
         ctx.saveGState()
         ctx.textMatrix = .identity
@@ -184,9 +184,25 @@ enum Typesetter {
         return NSAttributedString(string: run.text, attributes: attrs)
     }
 
-    static func rubyAnnotation(_ text: String) -> CTRubyAnnotation {
-        CTRubyAnnotationCreateWithAttributes(.auto, .auto, .before, text as CFString,
-                                             [kCTRubyAnnotationSizeFactorAttributeName: 0.5] as CFDictionary)
+    static func rubyAnnotation(_ text: String, color: CGColor? = nil) -> CTRubyAnnotation {
+        var attrs: [CFString: Any] = [kCTRubyAnnotationSizeFactorAttributeName: 0.5]
+        if let color { attrs[kCTForegroundColorAttributeName] = color }
+        return CTRubyAnnotationCreateWithAttributes(.auto, .auto, .before, text as CFString, attrs as CFDictionary)
+    }
+
+    /// 文字とルビに、じかに色をつける。
+    /// 描く先の色にまかせると、ルビを描いたあとで黒に戻ってしまい、夜にそこから先が読めなくなる。
+    static func colored(_ text: NSAttributedString, _ color: CGColor) -> NSAttributedString {
+        let s = NSMutableAttributedString(attributedString: text)
+        let all = NSRange(location: 0, length: s.length)
+        let rubyKey = NSAttributedString.Key(kCTRubyAnnotationAttributeName as String)
+        s.removeAttribute(NSAttributedString.Key(kCTForegroundColorFromContextAttributeName as String), range: all)
+        s.addAttribute(NSAttributedString.Key(kCTForegroundColorAttributeName as String), value: color, range: all)
+        text.enumerateAttribute(rubyKey, in: all) { value, range, _ in
+            guard let value, let ruby = CTRubyAnnotationGetTextForPosition(value as! CTRubyAnnotation, .before) else { return }
+            s.addAttribute(rubyKey, value: rubyAnnotation(ruby as String, color: color), range: range)
+        }
+        return s
     }
 
     static func paragraphStyle(lineHeight: CGFloat, indent: CGFloat, bottom: Bool, raise: CGFloat) -> CTParagraphStyle {
