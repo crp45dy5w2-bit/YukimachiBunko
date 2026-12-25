@@ -77,3 +77,7 @@ xcodebuild -project YukimachiBunko.xcodeproj -scheme YukimachiBunko -configurati
 ## ライセンス
 
 [MIT License](LICENSE)（ソースコードについて。青空文庫の作品はそれぞれの規準に従います）
+
+---
+
+<p align="center"><sub>POWERED BY CLAUDE CODE</sub></p>
